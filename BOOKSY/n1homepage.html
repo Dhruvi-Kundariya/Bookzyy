@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+     <!-- <link rel="stylesheet" href="n1.css"> -->
+</head>
+<body>
+    <div class="main">
+  <center> <h1>Booksy</h1></center>
+  <center> <h3>Your next favourite book is just a review away!</h3> </center>
+
+  <div class="link-container">
+    <center>  <h5>Explore Our Top Genres</h5></center>
+   <CENTER>   <a href="p2login.html">Login</a>
+    <a href="p3Fiction.html">Fiction</a>
+    <a href="p4Nonfiction.html">Non‑Fiction</a>
+    <a href="p5Fantasy&scifi.html">Fantasy & Sci‑Fi</a>
+    <a href="p6Romance&drama.html">Romance & Drama</a>
+    <a href="p7Mystery&thriller.html">Mystery & Thriller</a>
+    <a href="p8Horror.html">Horror</a>
+    <a href="p9Event.html">Events</a>
+    <a href="p10bookoffer.html">Book Offers</a>
+    <a href="p11Customerschoice.html">Customer's Choice</a>
+    <a href="p12Aboutus.html">About Us</a>
+    <a href="p13faq.html">FAQs</a> </CENTER>
+  </div>
+  <footer>
+   <CENTER>   <h3>Contact Us: dhruvikundariya2@gmail.com</h3>
+    <h3>Dhruvi Kundariya 24DCS042</h3> </CENTER>
+  </footer>
+</div>
+</body>
+</html>
+
+public class Employee {
+    private int id;
+    private String name;
+    private String department;
+    private String badgeCode;
+
+    // Constructor to initialize employee details
+    public Employee(int id, String name, String department, String badgeCode) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.badgeCode = badgeCode;
+
+        // Display employee information and badge validation result
+        showEmployeeDetails();
+    }
+
+    // Count how many special (non-alphanumeric) characters are in the badge
+    private int getSpecialCharacterCount() {
+        int count = 0;
+        for (char ch : badgeCode.toCharArray()) {
+            if (!Character.isLetterOrDigit(ch)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // Check if badge meets the required conditions
+    private boolean isBadgeValid() {
+        int specialChars = getSpecialCharacterCount();
+        return badgeCode.length() == 10 && specialChars >= 2;
+    }
+
+    // Print employee info and whether their badge is valid
+    private void showEmployeeDetails() {
+        System.out.println("Employee ID: " + id);
+        System.out.println("Name       : " + name);
+        System.out.println("Department : " + department);
+        System.out.println("Badge Code : " + badgeCode);
+
+        int specialCount = getSpecialCharacterCount();
+        System.out.println("Special Characters in Badge: " + specialCount);
+
+        if (isBadgeValid()) {
+            System.out.println("✅ Badge Status: VALID\n");
+        } else {
+            System.out.println("❌ Badge Status: INVALID\n");
+        }
+    }
+
+    // Main method to test with a few sample employees
+    public static void main(String[] args) {
+        Employee e1 = new Employee(101, "Riya", "IT", "AB@#45FG$Z");     // Valid badge
+        Employee e2 = new Employee(102, "Arjun", "HR", "A1B2C3D4E5");    // Invalid badge
+    }
+}

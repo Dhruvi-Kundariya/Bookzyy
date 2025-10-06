@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booksy | Register</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      min-height: 100vh;
+      background: url('b1.avif') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(249, 248, 241, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 0;
+    }
+    .register-box {
+      position: relative;
+      z-index: 1;
+      background: rgba(200, 157, 208, 0.5);
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(120, 50, 150, 0.4);
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+    }
+    .register-box h1 {
+      color: #450e6cb4;
+      margin-bottom: 20px;
+    }
+    .register-box label {
+      display: block;
+      margin-top: 15px;
+      text-align: left;
+      font-weight: bold;
+      color: #2e063a;
+    }
+    .register-box input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #9370db;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s;
+    }
+    .register-box input:focus {
+      border-color: #6a5acd;
+    }
+    .register-box button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #9370db;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .register-box button:hover {
+      background: #6a5acd;
+      transform: scale(1.03);
+    }
+    .register-box .extra {
+      margin-top: 15px;
+      font-size: 0.9em;
+    }
+    .register-box .extra a {
+      color: #380841;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .register-box .extra a:hover {
+      text-decoration: underline;
+    }
+    .error-message, .success-message {
+      padding: 8px;
+      margin-top: 10px;
+      border-radius: 8px;
+      display: none;
+    }
+    .error-message {
+      background: #ffe6e6;
+      border: 1px solid red;
+      color: red;
+    }
+    .success-message {
+      background: #e6ffe6;
+      border: 1px solid green;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h1>Create Your Booksy Account</h1>
+    <form id="registerForm">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter email" required>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Choose a username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+
+      <button type="submit">Register</button>
+
+      <div id="error" class="error-message">⚠️ Please fix the errors above.</div>
+      <div id="success" class="success-message">✅ Registration successful! Redirecting...</div>
+    </form>
+
+    <div class="extra">
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </div>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const errorBox = document.getElementById("error");
+    const successBox = document.getElementById("success");
+
+    registerForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      // Basic validation
+      if (!fullname || !email || !username || !password || !confirmPassword) {
+        errorBox.textContent = "⚠️ All fields are required.";
+        errorBox.style.display = "block";
+        successBox.style.display = "none";
+        return;
+      }
+
+      if (password.length < 6) {
+        errorBox.textContent = "⚠️ Password must be at least 6 characters.";
+        errorBox.style.display = "block";
+        successBox.style.display = "none";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorBox.textContent = "⚠️ Passwords do not match.";
+        errorBox.style.display = "block";
+        successBox.style.display = "none";
+        return;
+      }
+
+      // Success
+      errorBox.style.display = "none";
+      successBox.style.display = "block";
+
+      // Simulate saving and redirecting
+      setTimeout(() => {
+        window.location.href = "login.html"; 
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
